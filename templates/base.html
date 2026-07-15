@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Mind{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-brand">
+            <svg class="nav-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="12" cy="4" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="12" cy="20" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="4" cy="12" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="20" cy="12" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="6.34" cy="6.34" r="1.2" fill="currentColor" opacity="0.35"/>
+                <circle cx="17.66" cy="17.66" r="1.2" fill="currentColor" opacity="0.35"/>
+                <circle cx="17.66" cy="6.34" r="1.2" fill="currentColor" opacity="0.35"/>
+                <circle cx="6.34" cy="17.66" r="1.2" fill="currentColor" opacity="0.35"/>
+                <line x1="12" y1="7.5" x2="12" y2="9" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
+                <line x1="12" y1="15" x2="12" y2="16.5" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
+                <line x1="7.5" y1="12" x2="9" y2="12" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
+                <line x1="15" y1="12" x2="16.5" y2="12" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
+            </svg>
+            My Mind
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="/" class="nav-link{% if request.path == '/' %} active{% endif %}">Home</a>
+            <a href="/graph" class="nav-link{% if request.path == '/graph' %} active{% endif %}">Graph</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+    <main class="main">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+        <div class="footer-inner">
+            <p>My Mind &middot; A structured knowledge graph for high school learning</p>
+        </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+    <script>
+        // Mobile navigation toggle
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+
+        // Close menu when clicking a link
+        navLinks.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navToggle.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // Close nav on resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                navToggle.classList.remove('active');
+                navLinks.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>

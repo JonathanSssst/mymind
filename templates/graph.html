@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Graph - My Mind{% endblock %}
+
+{% block content %}
+<div class="graph-page">
+    <div class="graph-main">
+        <div class="graph-header">
+            <h1>Knowledge Graph</h1>
+            <div class="graph-controls">
+                <select id="subjectFilter">
+                    <option value="all">All subjects</option>
+                </select>
+                <button id="btnReset">Reset view</button>
+            </div>
+        </div>
+        <div class="graph-container">
+            <canvas id="graphCanvas"></canvas>
+        </div>
+    </div>
+    <aside class="graph-sidebar" id="topicPanel">
+        <div class="panel-placeholder">
+            <p>Tap any dot to explore.</p>
+        </div>
+        <div class="panel-content" style="display:none;">
+            <div class="panel-header">
+                <span class="panel-type" id="panelType"></span>
+                <button class="panel-close" id="panelClose">&times;</button>
+            </div>
+            <h2 id="panelName"></h2>
+            <div class="panel-meta">
+                <span id="panelSubject"></span>
+                <span id="panelDomain"></span>
+                <span id="panelGrade"></span>
+            </div>
+            <section class="panel-section">
+                <h3>Description</h3>
+                <p id="panelDesc"></p>
+            </section>
+            <section class="panel-section">
+                <h3>Learning Goals</h3>
+                <ul id="panelEvidence"></ul>
+            </section>
+            <section class="panel-section" id="panelAssessSection" style="display:none;">
+                <h3>Assessment</h3>
+                <div class="panel-assess" id="panelAssess"></div>
+            </section>
+            <section class="panel-section" id="panelStandardsSection" style="display:none;">
+                <h3>Standards</h3>
+                <div class="panel-standards" id="panelStandards"></div>
+            </section>
+            <section class="panel-section" id="panelPrereqsSection" style="display:none;">
+                <h3>Prerequisites</h3>
+                <div class="panel-deps" id="panelPrereqs"></div>
+            </section>
+            <section class="panel-section" id="panelDependentsSection" style="display:none;">
+                <h3>Unlocks</h3>
+                <div class="panel-deps" id="panelDependents"></div>
+            </section>
+            <div class="panel-footer">
+                <a href="#" id="panelLink">View full page &rarr;</a>
+            </div>
+        </div>
+    </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const topicsData = {{ topics | tojson }};
+const depsData = {{ dependencies | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/graph.js') }}"></script>
+{% endblock %}

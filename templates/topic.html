@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.name }} - My Mind{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <div class="breadcrumb animate-in">
+        <a href="/">Home</a>
+        <span style="color: var(--text-muted); margin: 0 0.3rem;">/</span>
+        <a href="/subject/{{ topic.subject }}">{{ topic.subject }}</a>
+        <span style="color: var(--text-muted); margin: 0 0.3rem;">/</span>
+        <span>{{ topic.name }}</span>
+    </div>
+
+    <div class="topic-detail animate-in animate-delay-1">
+        <div class="topic-body">
+            <div class="topic-header">
+                <div class="topic-type type-{{ topic.type|lower }}">{{ topic.type }}</div>
+                <h1>{{ topic.name }}</h1>
+                <div class="topic-meta">
+                    <span>{{ topic.subject }}</span>
+                    {% if topic.domain %}<span>{{ topic.domain }}</span>{% endif %}
+                    {% if topic.get('age') %}<span>Age {{ topic.age }}</span>{% endif %}
+                </div>
+            </div>
+
+            <div class="topic-section">
+                <h2>Description</h2>
+                <p>{{ topic.description }}</p>
+            </div>
+
+            {% if topic.evidence %}
+            <div class="topic-section">
+                <h2>Learning Goals</h2>
+                <ul>
+                    {% for e in topic.evidence %}
+                    <li>{{ e }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            {% if topic.assessmentPrompt %}
+            <div class="topic-section">
+                <h2>Assessment Tips</h2>
+                <div class="assessment-box">{{ topic.assessmentPrompt }}</div>
+            </div>
+            {% endif %}
+
+            {% if topic.standards %}
+            <div class="topic-section">
+                <h2>Curriculum Standards</h2>
+                <div class="standards-list">
+                    {% for s in topic.standards %}
+                    <span class="standard-tag">{{ s }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="topic-sidebar">
+            {% if prerequisites %}
+            <div class="dep-section">
+                <h3>Prerequisites ({{ prerequisites|length }})</h3>
+                <div class="dep-list">
+                    {% for p in prerequisites %}
+                    <a href="/topic/{{ p.topic.id }}" class="dep-item dep-{{ p.strength }}">
+                        <span class="dep-strength">{{ p.strength }}</span>
+                        <span class="dep-name">{{ p.topic.name }}</span>
+                        {% if p.reason %}
+                        <span class="dep-reason">{{ p.reason }}</span>
+                        {% endif %}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            {% if dependents %}
+            <div class="dep-section">
+                <h3>Dependents ({{ dependents|length }})</h3>
+                <div class="dep-list">
+                    {% for d in dependents %}
+                    <a href="/topic/{{ d.topic.id }}" class="dep-item dep-{{ d.strength }}">
+                        <span class="dep-strength">{{ d.strength }}</span>
+                        <span class="dep-name">{{ d.topic.name }}</span>
+                        {% if d.reason %}
+                        <span class="dep-reason">{{ d.reason }}</span>
+                        {% endif %}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Clusters",
+  "required": ["version", "clusterCount", "clusters"],
+  "properties": {
+    "version": { "type": "string" },
+    "clusterCount": { "type": "integer" },
+    "clusters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["subject", "domain", "grade", "summary"],
+        "properties": {
+          "subject":    { "type": "string" },
+          "domain":     { "type": "string" },
+          "age": { "type": "integer" },
+          "summary":    { "type": "string" }
+        }
+      }
+    }
+  }
+}

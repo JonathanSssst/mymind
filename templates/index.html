@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}My Mind{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1 class="animate-in">My Mind</h1>
+    <p class="hero-subtitle animate-in animate-delay-1">
+        A structured knowledge graph for high school learning.
+        Every dot is a topic; height is age; each thread is a prerequisite.
+    </p>
+    <div class="stats-bar animate-in animate-delay-2">
+        <div class="stat">
+            <span class="stat-number">{{ topic_count }}</span>
+            <span class="stat-label">Topics</span>
+        </div>
+        <div class="stat">
+            <span class="stat-number">{{ dep_count }}</span>
+            <span class="stat-label">Dependencies</span>
+        </div>
+        <div class="stat">
+            <span class="stat-number">{{ subjects|length }}</span>
+            <span class="stat-label">Subjects</span>
+        </div>
+        <div class="stat">
+            <span class="stat-number">{{ cluster_count }}</span>
+            <span class="stat-label">Domains</span>
+        </div>
+    </div>
+</div>
+
+<div class="subjects-section">
+    <div class="subjects-section-header animate-in animate-delay-3">
+        <span class="subjects-section-title">Subjects &middot; click to explore</span>
+    </div>
+    <div class="subjects-grid animate-in animate-delay-3">
+        {% for name, info in subjects.items() %}
+        {% set subject_colors = {
+            'Mathematics': '#6366f1',
+            'Physics': '#f87171',
+            'Chemistry': '#34d399',
+            'Biology': '#4ade80',
+            'Chinese': '#a78bfa',
+            'English': '#fbbf24',
+            'History': '#c084fc',
+            'Geography': '#22d3ee',
+            'Politics': '#fb7185'
+        } %}
+        <a href="/subject/{{ name }}" class="subject-card" style="--subject-color: {{ subject_colors.get(name, '#6366f1') }}">
+            <h2>{{ name }}</h2>
+            <p class="topic-count">{{ info.count }} topics</p>
+            <div class="domains">
+                {% for dom in info.domains[:4] %}
+                <span class="domain-tag">{{ dom }}</span>
+                {% endfor %}
+                {% if info.domains|length > 4 %}
+                <span class="domain-tag more">+{{ info.domains|length - 4 }}</span>
+                {% endif %}
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+
+    {% if not subjects %}
+    <div class="empty-state animate-in">
+        <h2>No data yet</h2>
+        <p>Run the data generation script to populate topics.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

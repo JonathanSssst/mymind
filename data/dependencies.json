@@ -1,0 +1,438 @@
+{
+  "version": "0.1.0",
+  "edgeCount": 72,
+  "dependencies": [
+    {
+      "topicId": "16277537",
+      "prerequisiteId": "10378941",
+      "strength": "hard",
+      "reason": "自然数加减运算需要理解自然数的概念"
+    },
+    {
+      "topicId": "23631154",
+      "prerequisiteId": "10378941",
+      "strength": "hard",
+      "reason": "自然数乘除运算需要理解自然数的概念"
+    },
+    {
+      "topicId": "23631154",
+      "prerequisiteId": "16277537",
+      "strength": "hard",
+      "reason": "乘法是加法的简便运算，除法是乘法的逆运算，需先掌握加减"
+    },
+    {
+      "topicId": "68737659",
+      "prerequisiteId": "10378941",
+      "strength": "hard",
+      "reason": "有理数包含自然数，需先理解自然数"
+    },
+    {
+      "topicId": "68737659",
+      "prerequisiteId": "23631154",
+      "strength": "hard",
+      "reason": "有理数中的分数运算需要乘除运算基础"
+    },
+    {
+      "topicId": "53368364",
+      "prerequisiteId": "68737659",
+      "strength": "hard",
+      "reason": "整式系数为有理数，需先掌握有理数运算"
+    },
+    {
+      "topicId": "49707981",
+      "prerequisiteId": "53368364",
+      "strength": "hard",
+      "reason": "解一元一次方程需要整式加减运算能力"
+    },
+    {
+      "topicId": "49707981",
+      "prerequisiteId": "68737659",
+      "strength": "hard",
+      "reason": "方程的解可能为有理数，且运算涉及有理数"
+    },
+    {
+      "topicId": "68737659",
+      "prerequisiteId": "16277537",
+      "strength": "soft",
+      "reason": "理解负数需要减法运算基础"
+    },
+    {
+      "topicId": "61864700",
+      "prerequisiteId": "68737659",
+      "strength": "hard",
+      "reason": "实数由有理数和无理数组成"
+    },
+    {
+      "topicId": "17038005",
+      "prerequisiteId": "61864700",
+      "strength": "hard",
+      "reason": "坐标用实数对表示"
+    },
+    {
+      "topicId": "61970506",
+      "prerequisiteId": "49707981",
+      "strength": "hard",
+      "reason": "消元法依赖一元一次方程解法"
+    },
+    {
+      "topicId": "19290248",
+      "prerequisiteId": "49707981",
+      "strength": "hard",
+      "reason": "解不等式类比解方程，注意不等号方向"
+    },
+    {
+      "topicId": "13233952",
+      "prerequisiteId": "68737659",
+      "strength": "soft",
+      "reason": "统计量计算需要有理数运算"
+    },
+    {
+      "topicId": "74484893",
+      "prerequisiteId": "66610939",
+      "strength": "hard",
+      "reason": "全等判定需要角的关系，基于平行线性质"
+    },
+    {
+      "topicId": "67579396",
+      "prerequisiteId": "74484893",
+      "strength": "hard",
+      "reason": "相似是全等的推广，全等是相似的特例"
+    },
+    {
+      "topicId": "67579396",
+      "prerequisiteId": "66610939",
+      "strength": "hard",
+      "reason": "相似判定用到平行线分线段成比例"
+    },
+    {
+      "topicId": "39012329",
+      "prerequisiteId": "74484893",
+      "strength": "hard",
+      "reason": "三角形综合性质建立在全等基础上"
+    },
+    {
+      "topicId": "39012329",
+      "prerequisiteId": "67579396",
+      "strength": "hard",
+      "reason": "相似三角形是三角形性质的重要部分"
+    },
+    {
+      "topicId": "49489343",
+      "prerequisiteId": "53368364",
+      "strength": "hard",
+      "reason": "乘法展开后需合并同类项"
+    },
+    {
+      "topicId": "43178957",
+      "prerequisiteId": "49489343",
+      "strength": "hard",
+      "reason": "分式运算需因式分解进行约分和通分"
+    },
+    {
+      "topicId": "43178957",
+      "prerequisiteId": "49707981",
+      "strength": "hard",
+      "reason": "解分式方程需化为整式方程（一元一次）"
+    },
+    {
+      "topicId": "39796149",
+      "prerequisiteId": "61864700",
+      "strength": "hard",
+      "reason": "勾股定理涉及平方和开方，需要实数概念"
+    },
+    {
+      "topicId": "39796149",
+      "prerequisiteId": "66610939",
+      "strength": "hard",
+      "reason": "直角概念源于垂直，属相交线内容"
+    },
+    {
+      "topicId": "47513632",
+      "prerequisiteId": "66610939",
+      "strength": "hard",
+      "reason": "平行四边形定义基于平行线"
+    },
+    {
+      "topicId": "47513632",
+      "prerequisiteId": "74484893",
+      "strength": "hard",
+      "reason": "平行四边形性质常通过全等三角形证明"
+    },
+    {
+      "topicId": "19290248",
+      "prerequisiteId": "61864700",
+      "strength": "soft",
+      "reason": "解集在数轴上表示需实数概念"
+    },
+    {
+      "topicId": "39012329",
+      "prerequisiteId": "66610939",
+      "strength": "hard",
+      "reason": "三角形内角和等性质需要平行线知识"
+    },
+    {
+      "topicId": "74484893",
+      "prerequisiteId": "39012329",
+      "strength": "hard",
+      "reason": "全等三角形是三角形关系的特例"
+    },
+    {
+      "topicId": "39796149",
+      "prerequisiteId": "39012329",
+      "strength": "hard",
+      "reason": "勾股定理应用于直角三角形，需三角形性质"
+    },
+    {
+      "topicId": "79549980",
+      "prerequisiteId": "13233952",
+      "strength": "hard",
+      "reason": "数据分析需要先收集和整理数据"
+    },
+    {
+      "topicId": "23731679",
+      "prerequisiteId": "49707981",
+      "strength": "hard",
+      "reason": "一元二次方程解法源于一元一次方程"
+    },
+    {
+      "topicId": "23731679",
+      "prerequisiteId": "49489343",
+      "strength": "hard",
+      "reason": "因式分解法需要整式乘法与因式分解"
+    },
+    {
+      "topicId": "23731679",
+      "prerequisiteId": "61864700",
+      "strength": "hard",
+      "reason": "判别式涉及实数平方根"
+    },
+    {
+      "topicId": "94778624",
+      "prerequisiteId": "17038005",
+      "strength": "hard",
+      "reason": "几何变换在坐标系中表示"
+    },
+    {
+      "topicId": "94778624",
+      "prerequisiteId": "74484893",
+      "strength": "hard",
+      "reason": "变换保持全等性，需全等概念"
+    },
+    {
+      "topicId": "75174802",
+      "prerequisiteId": "17038005",
+      "strength": "hard",
+      "reason": "一次函数图像需要坐标系"
+    },
+    {
+      "topicId": "75174802",
+      "prerequisiteId": "49707981",
+      "strength": "hard",
+      "reason": "一次函数与一元一次方程联系紧密"
+    },
+    {
+      "topicId": "67797765",
+      "prerequisiteId": "75174802",
+      "strength": "hard",
+      "reason": "二次函数是一次函数的推广"
+    },
+    {
+      "topicId": "67797765",
+      "prerequisiteId": "23731679",
+      "strength": "hard",
+      "reason": "二次函数与一元二次方程密切相关"
+    },
+    {
+      "topicId": "16139522",
+      "prerequisiteId": "17038005",
+      "strength": "hard",
+      "reason": "圆的标准方程需要坐标系"
+    },
+    {
+      "topicId": "16139522",
+      "prerequisiteId": "39796149",
+      "strength": "hard",
+      "reason": "圆中距离计算依赖勾股定理"
+    },
+    {
+      "topicId": "77111278",
+      "prerequisiteId": "13233952",
+      "strength": "hard",
+      "reason": "概率需要数据收集与描述基础"
+    },
+    {
+      "topicId": "71713661",
+      "prerequisiteId": "39796149",
+      "strength": "hard",
+      "reason": "锐角三角函数定义基于直角三角形"
+    },
+    {
+      "topicId": "71713661",
+      "prerequisiteId": "39012329",
+      "strength": "hard",
+      "reason": "需要直角三角形的性质"
+    },
+    {
+      "topicId": "26635296",
+      "prerequisiteId": "66610939",
+      "strength": "hard",
+      "reason": "投影与视图依赖平行投影中的平行线性质"
+    },
+    {
+      "topicId": "55316000",
+      "prerequisiteId": "93844666",
+      "strength": "hard",
+      "reason": "函数定义基于集合概念"
+    },
+    {
+      "topicId": "55316000",
+      "prerequisiteId": "61864700",
+      "strength": "hard",
+      "reason": "函数定义域值域是实数子集"
+    },
+    {
+      "topicId": "13207690",
+      "prerequisiteId": "55316000",
+      "strength": "hard",
+      "reason": "指数函数是函数的一种"
+    },
+    {
+      "topicId": "13207690",
+      "prerequisiteId": "58468447",
+      "strength": "hard",
+      "reason": "指数函数需要指数运算规则"
+    },
+    {
+      "topicId": "10734020",
+      "prerequisiteId": "13207690",
+      "strength": "hard",
+      "reason": "对数函数是指数函数的反函数"
+    },
+    {
+      "topicId": "10734020",
+      "prerequisiteId": "58468447",
+      "strength": "hard",
+      "reason": "对数函数需要对数运算规则"
+    },
+    {
+      "topicId": "58468447",
+      "prerequisiteId": "61864700",
+      "strength": "hard",
+      "reason": "指对运算需要实数指数幂的概念"
+    },
+    {
+      "topicId": "58468447",
+      "prerequisiteId": "23631154",
+      "strength": "hard",
+      "reason": "正整数指数幂来自自然数乘法"
+    },
+    {
+      "topicId": "59178545",
+      "prerequisiteId": "71713661",
+      "strength": "hard",
+      "reason": "诱导公式将任意角化到锐角"
+    },
+    {
+      "topicId": "59178545",
+      "prerequisiteId": "17038005",
+      "strength": "hard",
+      "reason": "诱导公式依赖单位圆在坐标系中的对称性"
+    },
+    {
+      "topicId": "33828310",
+      "prerequisiteId": "55316000",
+      "strength": "hard",
+      "reason": "三角函数的图像与性质是函数性质的具体应用"
+    },
+    {
+      "topicId": "33828310",
+      "prerequisiteId": "59178545",
+      "strength": "hard",
+      "reason": "图像变换需要诱导公式"
+    },
+    {
+      "topicId": "33828310",
+      "prerequisiteId": "17038005",
+      "strength": "hard",
+      "reason": "三角函数图像在坐标系中绘制"
+    },
+    {
+      "topicId": "80267560",
+      "prerequisiteId": "61864700",
+      "strength": "hard",
+      "reason": "复数是在实数基础上扩展"
+    },
+    {
+      "topicId": "80267560",
+      "prerequisiteId": "23731679",
+      "strength": "hard",
+      "reason": "虚数单位引入源于二次方程无实根"
+    },
+    {
+      "topicId": "46746889",
+      "prerequisiteId": "26635296",
+      "strength": "hard",
+      "reason": "立体几何初步需要三视图基础"
+    },
+    {
+      "topicId": "46746889",
+      "prerequisiteId": "66610939",
+      "strength": "hard",
+      "reason": "空间线面关系依赖平行线性质"
+    },
+    {
+      "topicId": "90575564",
+      "prerequisiteId": "17038005",
+      "strength": "hard",
+      "reason": "平面向量坐标表示需要坐标系"
+    },
+    {
+      "topicId": "90575564",
+      "prerequisiteId": "47513632",
+      "strength": "hard",
+      "reason": "向量加法平行四边形法则依赖平行四边形"
+    },
+    {
+      "topicId": "90575564",
+      "prerequisiteId": "61864700",
+      "strength": "hard",
+      "reason": "向量数乘和模长需要实数"
+    },
+    {
+      "topicId": "85002924",
+      "prerequisiteId": "17038005",
+      "strength": "hard",
+      "reason": "直线与圆的方程基于坐标系"
+    },
+    {
+      "topicId": "85002924",
+      "prerequisiteId": "90575564",
+      "strength": "hard",
+      "reason": "直线方向向量、法向量需要向量知识"
+    },
+    {
+      "topicId": "19044322",
+      "prerequisiteId": "13233952",
+      "strength": "hard",
+      "reason": "统计需要数据收集与整理"
+    },
+    {
+      "topicId": "19044322",
+      "prerequisiteId": "79549980",
+      "strength": "hard",
+      "reason": "统计分析需要数据描述与数字特征"
+    },
+    {
+      "topicId": "52846004",
+      "prerequisiteId": "46746889",
+      "strength": "hard",
+      "reason": "柱锥台的表面积体积需要立体几何结构知识"
+    },
+    {
+      "topicId": "52846004",
+      "prerequisiteId": "39796149",
+      "strength": "hard",
+      "reason": "计算高、斜高等需要勾股定理"
+    }
+  ]
+}

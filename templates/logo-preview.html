@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Font Preview</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0a0a0f;
+            color: #e8e8ec;
+            font-family: 'Noto Sans SC', sans-serif;
+            min-height: 100vh;
+            padding: 4rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #5a5a6a;
+            margin-bottom: 3rem;
+        }
+        .logo-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            width: 100%;
+        }
+        .logo-card {
+            background: #12121a;
+            border: 1px solid #1e1e2e;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .logo-card:hover {
+            border-color: #6366f1;
+            transform: translateY(-2px);
+        }
+        .logo-card.selected {
+            border-color: #6366f1;
+            background: rgba(99,102,241,0.06);
+        }
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            margin: 0 auto 1rem;
+            color: #6366f1;
+        }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+        .logo-desc {
+            font-size: 0.75rem;
+            color: #5a5a6a;
+            margin-top: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        .logo-features {
+            font-size: 0.78rem;
+            color: #8a8a9a;
+            margin-top: 0.5rem;
+            line-height: 1.5;
+        }
+        
+        .font-space-grotesk { font-family: 'Space Grotesk', sans-serif; }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+        .font-inter { font-family: 'Inter', sans-serif; }
+        
+        .back-btn {
+            margin-top: 3rem;
+            padding: 0.75rem 2rem;
+            background: #1a1a28;
+            border: 1px solid #1e1e2e;
+            border-radius: 8px;
+            color: #e8e8ec;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .back-btn:hover {
+            border-color: #6366f1;
+            background: rgba(99,102,241,0.1);
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <h1>Logo Font Options</h1>
+    <div class="logo-options">
+        <div class="logo-card" onclick="selectFont(this, 'Space Grotesk')">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="12" cy="4" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="12" cy="20" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="4" cy="12" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="20" cy="12" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="6.34" cy="6.34" r="1.2" fill="currentColor" opacity="0.35"/>
+                <circle cx="17.66" cy="17.66" r="1.2" fill="currentColor" opacity="0.35"/>
+                <circle cx="17.66" cy="6.34" r="1.2" fill="currentColor" opacity="0.35"/>
+                <circle cx="6.34" cy="17.66" r="1.2" fill="currentColor" opacity="0.35"/>
+            </svg>
+            <div class="logo-text font-space-grotesk">My Mind</div>
+            <div class="logo-desc">Space Grotesk</div>
+            <div class="logo-features">Modern geometric sans<br/>Clean & Techy</div>
+        </div>
+        
+        <div class="logo-card" onclick="selectFont(this, 'Playfair Display')">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="12" cy="4" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="12" cy="20" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="4" cy="12" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="20" cy="12" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="6.34" cy="6.34" r="1.2" fill="currentColor" opacity="0.35"/>
+                <circle cx="17.66" cy="17.66" r="1.2" fill="currentColor" opacity="0.35"/>
+                <circle cx="17.66" cy="6.34" r="1.2" fill="currentColor" opacity="0.35"/>
+                <circle cx="6.34" cy="17.66" r="1.2" fill="currentColor" opacity="0.35"/>
+            </svg>
+            <div class="logo-text font-playfair">My Mind</div>
+            <div class="logo-desc">Playfair Display</div>
+            <div class="logo-features">Elegant serif<br/>Sophisticated</div>
+        </div>
+        
+        <div class="logo-card" onclick="selectFont(this, 'Montserrat')">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="12" cy="4" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="12" cy="20" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="4" cy="12" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="20" cy="12" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="6.34" cy="6.34" r="1.2" fill="currentColor" opacity="0.35"/>
+                <circle cx="17.66" cy="17.66" r="1.2" fill="currentColor" opacity="0.35"/>
+                <circle cx="17.66" cy="6.34" r="1.2" fill="currentColor" opacity="0.35"/>
+                <circle cx="6.34" cy="17.66" r="1.2" fill="currentColor" opacity="0.35"/>
+            </svg>
+            <div class="logo-text font-montserrat">My Mind</div>
+            <div class="logo-desc">Montserrat</div>
+            <div class="logo-features">Classic sans-serif<br/>Professional</div>
+        </div>
+        
+        <div class="logo-card" onclick="selectFont(this, 'Orbitron')">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="12" cy="4" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="12" cy="20" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="4" cy="12" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="20" cy="12" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="6.34" cy="6.34" r="1.2" fill="currentColor" opacity="0.35"/>
+                <circle cx="17.66" cy="17.66" r="1.2" fill="currentColor" opacity="0.35"/>
+                <circle cx="17.66" cy="6.34" r="1.2" fill="currentColor" opacity="0.35"/>
+                <circle cx="6.34" cy="17.66" r="1.2" fill="currentColor" opacity="0.35"/>
+            </svg>
+            <div class="logo-text font-orbitron">My Mind</div>
+            <div class="logo-desc">Orbitron</div>
+            <div class="logo-features">Futuristic tech<br/>Cyberpunk</div>
+        </div>
+        
+        <div class="logo-card" onclick="selectFont(this, 'Inter')">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="12" cy="4" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="12" cy="20" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="4" cy="12" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="20" cy="12" r="1.5" fill="currentColor" opacity="0.6"/>
+                <circle cx="6.34" cy="6.34" r="1.2" fill="currentColor" opacity="0.35"/>
+                <circle cx="17.66" cy="17.66" r="1.2" fill="currentColor" opacity="0.35"/>
+                <circle cx="17.66" cy="6.34" r="1.2" fill="currentColor" opacity="0.35"/>
+                <circle cx="6.34" cy="17.66" r="1.2" fill="currentColor" opacity="0.35"/>
+            </svg>
+            <div class="logo-text font-inter">My Mind</div>
+            <div class="logo-desc">Inter</div>
+            <div class="logo-features">Minimalist modern<br/>Clean & Neutral</div>
+        </div>
+    </div>
+    <button class="back-btn" onclick="window.location.href='/'">Back to Home</button>
+    
+    <script>
+        let selected = null;
+        function selectFont(el, fontName) {
+            if (selected) selected.classList.remove('selected');
+            el.classList.add('selected');
+            selected = el;
+            fetch('/api/set-logo-font', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ font: fontName })
+            });
+        }
+    </script>
+</body>
+</html>

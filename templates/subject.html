@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ subject }} - My Mind{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <div class="breadcrumb animate-in">
+        <a href="/">Home</a> <span style="color: var(--text-muted); margin: 0 0.3rem;">/</span> <span>{{ subject }}</span>
+    </div>
+
+    <div class="subject-header animate-in animate-delay-1">
+        <h1>{{ subject }}</h1>
+        <p>{{ topic_count }} topics</p>
+    </div>
+
+    {% for domain, topics in domains.items() %}
+    <div class="domain-section animate-in animate-delay-2">
+        <h2 class="domain-title">{{ domain }}</h2>
+        <div class="topics-list">
+            {% for topic in topics %}
+            <a href="/topic/{{ topic.id }}" class="topic-card">
+                <div class="topic-type type-{{ topic.type|lower }}">{{ topic.type }}</div>
+                <h3>{{ topic.name }}</h3>
+                <p>{{ topic.description[:100] }}{% if topic.description|length > 100 %}...{% endif %}</p>
+                {% if topic.get('age') %}
+                <span class="grade-badge">Age {{ topic.age }}</span>
+                {% endif %}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+
+    {% if not domains %}
+    <div class="empty-state animate-in">
+        <p>No topic data available for this subject.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
